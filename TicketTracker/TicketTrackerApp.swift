@@ -8,14 +8,16 @@
 import SwiftUI
 import CoreData
 
+@available(iOS 17.0, *)
 @main
 struct TicketTrackerApp: App {
     let persistenceController = PersistenceController.shared
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
-                .environment(\.managedObjectContext, persistenceController.container.viewContext)
+            MainTabView()
+                    .environment(\.managedObjectContext,
+                                 persistenceController.container.viewContext)
         }
     }
 }

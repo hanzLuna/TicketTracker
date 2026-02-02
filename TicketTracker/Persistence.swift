@@ -15,8 +15,11 @@ struct PersistenceController {
         let result = PersistenceController(inMemory: true)
         let viewContext = result.container.viewContext
         for _ in 0..<10 {
-            let newItem = Item(context: viewContext)
-            newItem.timestamp = Date()
+            let newItem = Ticket(context: viewContext)
+            newItem.id = UUID()
+            newItem.date = Date()
+            newItem.total = Double() * 10.0
+            newItem.category = "Despensa"
         }
         do {
             try viewContext.save()
